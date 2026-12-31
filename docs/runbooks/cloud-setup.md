@@ -467,7 +467,7 @@ gcloud run deploy "$PROD_SERVICE" \
   --platform=managed \
   --allow-unauthenticated \
   --service-account="$SA_EMAIL" \
-  --min-instances=1 \
+  --min-instances=0 \
   --max-instances=20 \
   --memory=512Mi \
   --cpu=1 \
