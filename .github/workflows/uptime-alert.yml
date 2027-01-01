@@ -8,9 +8,9 @@ name: Uptime Alert
 # database, so unlike StyleMaitri (which needed a second job for a separate
 # /readyz) one job/schedule is enough here.
 #
-# minScale=1 on this service (confirmed via `gcloud run services describe`,
-# 2026-08-17) means it never cold-starts from zero -- no need for StyleMaitri's
-# generous 75s timeout/retry budget; a standard short timeout is appropriate.
+# minScale=0 on this service (set 2026-12-31 for cost; was 1 until then), so the
+# first probe after idle can hit a cold start -- keep the probe timeout/retry
+# budget in mind if a cold-start false alarm shows up.
 #
 # Modeled on review-iq's and StyleMaitri's uptime-alert.yml: always() is
 # load-bearing on both alert-handling steps for the same reason documented in
